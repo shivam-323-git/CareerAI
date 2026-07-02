@@ -1,0 +1,22 @@
+[
+    {
+        "question": "What is retrieval-augmented generation (RAG)?",
+        "ground_truth": "RAG is a technique that enhances LLM responses by retrieving relevant documents from an external knowledge base and using them as context for generation, reducing hallucinations and grounding answers in source material."
+    },
+    {
+        "question": "What are the advantages of hybrid search over pure semantic search?",
+        "ground_truth": "Hybrid search combines sparse retrieval (BM25 keyword matching) with dense retrieval (semantic embeddings) to capture both exact keyword matches and semantic meaning, improving recall especially for domain-specific terms, acronyms, and product codes."
+    },
+    {
+        "question": "How does cross-encoder re-ranking improve retrieval quality?",
+        "ground_truth": "Cross-encoder re-rankers process query-document pairs together through a transformer, producing more accurate relevance scores than bi-encoders. They dramatically improve precision by re-ordering the top candidates from initial retrieval."
+    },
+    {
+        "question": "What is the RAGAS evaluation framework?",
+        "ground_truth": "RAGAS (Retrieval Augmented Generation Assessment) is an automated evaluation framework that measures RAG pipeline quality across dimensions like faithfulness, answer relevancy, context precision, and context recall."
+    },
+    {
+        "question": "What chunking strategies work best for RAG systems?",
+        "ground_truth": "Effective chunking strategies include recursive character splitting for general robustness, semantic chunking for preserving meaning boundaries, and parent-child chunking where small child chunks are retrieved but larger parent chunks are sent to the LLM for richer context."
+    }
+]

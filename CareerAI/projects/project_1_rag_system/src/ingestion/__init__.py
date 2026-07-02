@@ -1,0 +1,1 @@
+"""IntelliRAG — Ingestion package."""

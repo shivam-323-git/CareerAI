@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI — AI Career Command Center</title>
+    <meta name="description" content="AI-powered career management dashboard for AI/LLM Engineers">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ═══════════════════════════════════════ -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">⚡</div>
+            <span class="brand-text">CareerAI</span>
+            <span class="brand-badge">v1.0</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </li>
+            <li class="nav-item" data-section="skills">
+                <span class="nav-icon">🧠</span>
+                <span class="nav-label">Skills</span>
+            </li>
+            <li class="nav-item" data-section="projects">
+                <span class="nav-icon">🏗️</span>
+                <span class="nav-label">Projects</span>
+            </li>
+            <li class="nav-item" data-section="jobs">
+                <span class="nav-icon">💼</span>
+                <span class="nav-label">Job Tracker</span>
+            </li>
+            <li class="nav-item" data-section="learning">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Learning</span>
+            </li>
+            <li class="nav-item" data-section="interviews">
+                <span class="nav-icon">🎤</span>
+                <span class="nav-label">Interviews</span>
+            </li>
+            <li class="nav-item" data-section="market">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">Market Intel</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MAIN CONTENT -->
+    <!-- ═══════════════════════════════════════ -->
+    <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 class="page-title" id="pageTitle">Command Center</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="date-display" id="dateDisplay"></div>
+                <div class="profile-chip">
+                    <span class="profile-avatar">👤</span>
+                    <span class="profile-label">AI/LLM Engineer</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: DASHBOARD -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section active" id="section-dashboard">
+            <!-- Hero Readiness Score -->
+            <div class="hero-card">
+                <div class="hero-left">
+                    <h2 class="hero-title">Career Readiness</h2>
+                    <p class="hero-subtitle">Operation: Maximum Package</p>
+                    <div class="hero-meta">
+                        <span class="meta-chip">🎯 Target: AI/LLM Engineer</span>
+                        <span class="meta-chip">📅 12-Week Plan</span>
+                        <span class="meta-chip">💰 $230K-$600K+ TC</span>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="readiness-ring" id="readinessRing">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                            <circle class="ring-progress" cx="60" cy="60" r="52" id="ringProgress"/>
+                        </svg>
+                        <div class="ring-label">
+                            <span class="ring-value" id="readinessValue">12</span>
+                            <span class="ring-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase Progress Cards -->
+            <h3 class="section-heading">Phase Progress</h3>
+            <div class="phase-grid">
+                <div class="phase-card" data-phase="1">
+                    <div class="phase-header">
+                        <span class="phase-number">01</span>
+                        <span class="phase-status status-active">Active</span>
+                    </div>
+                    <h4 class="phase-name">Skills Arsenal</h4>
+                    <p class="phase-desc">Python, Transformers, PyTorch, RAG, Agents</p>
+                    <div class="phase-bar"><div class="phase-fill" style="width: 0%"></div></div>
+                    <span class="phase-percent">0%</span>
+                </div>
+                <div class="phase-card" data-phase="2">
+                    <div class="phase-header">
+                        <span class="phase-number">02</span>
+                        <span class="phase-status status-active">Active</span>
+                    </div>
+                    <h4 class="phase-name">Portfolio Weapons</h4>
+                    <p class="phase-desc">IntelliRAG, AgentForge, TuneLab</p>
+                    <div class="phase-bar"><div class="phase-fill" style="width: 15%"></div></div>
+                    <span class="phase-percent">15%</span>
+                </div>
+                <div class="phase-card" data-phase="3">
+                    <div class="phase-header">
+                        <span class="phase-number">03</span>
+                        <span class="phase-status status-pending">Pending</span>
+                    </div>
+                    <h4 class="phase-name">Resume & ATS</h4>
+                    <p class="phase-desc">ATS optimization, keyword targeting</p>
+                    <div class="phase-bar"><div class="phase-fill" style="width: 0%"></div></div>
+                    <span class="phase-percent">0%</span>
+                </div>
+                <div class="phase-card" data-phase="4">
+                    <div class="phase-header">
+                        <span class="phase-number">04</span>
+                        <span class="phase-status status-pending">Pending</span>
+                    </div>
+                    <h4 class="phase-name">Personal Brand</h4>
+                    <p class="phase-desc">LinkedIn, GitHub, Blog, Content</p>
+                    <div class="phase-bar"><div class="phase-fill" style="width: 0%"></div></div>
+                    <span class="phase-percent">0%</span>
+                </div>
+                <div class="phase-card" data-phase="5">
+                    <div class="phase-header">
+                        <span class="phase-number">05</span>
+                        <span class="phase-status status-pending">Pending</span>
+                    </div>
+                    <h4 class="phase-name">Interview Machine</h4>
+                    <p class="phase-desc">System design, papers, mock interviews</p>
+                    <div class="phase-bar"><div class="phase-fill" style="width: 0%"></div></div>
+                    <span class="phase-percent">0%</span>
+                </div>
+                <div class="phase-card" data-phase="6">
+                    <div class="phase-header">
+                        <span class="phase-number">06</span>
+                        <span class="phase-status status-pending">Pending</span>
+                    </div>
+                    <h4 class="phase-name">Hunt & Negotiate</h4>
+                    <p class="phase-desc">Networking, applications, offers</p>
+                    <div class="phase-bar"><div class="phase-fill" style="width: 0%"></div></div>
+                    <span class="phase-percent">0%</span>
+                </div>
+            </div>
+
+            <!-- Quick Metrics Row -->
+            <h3 class="section-heading">Key Metrics</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">🎯</div>
+                    <div class="metric-info">
+                        <span class="metric-value">0 / 3</span>
+                        <span class="metric-label">Projects Built</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">📝</div>
+                    <div class="metric-info">
+                        <span class="metric-value">—</span>
+                        <span class="metric-label">ATS Score</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">💼</div>
+                    <div class="metric-info">
+                        <span class="metric-value">0</span>
+                        <span class="metric-label">Applications</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🎤</div>
+                    <div class="metric-info">
+                        <span class="metric-value">0</span>
+                        <span class="metric-label">Interviews</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">📚</div>
+                    <div class="metric-info">
+                        <span class="metric-value">0 / 7</span>
+                        <span class="metric-label">Papers Read</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🧠</div>
+                    <div class="metric-info">
+                        <span class="metric-value">0 / 28</span>
+                        <span class="metric-label">Skills Assessed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <h3 class="section-heading">12-Week Timeline</h3>
+            <div class="timeline-track">
+                <div class="timeline-bar">
+                    <div class="timeline-progress" id="timelineProgress"></div>
+                    <div class="timeline-marker" style="left: 0%" data-label="START">
+                        <span class="marker-dot active"></span>
+                    </div>
+                    <div class="timeline-marker" style="left: 33%" data-label="Portfolio Done">
+                        <span class="marker-dot"></span>
+                    </div>
+                    <div class="timeline-marker" style="left: 58%" data-label="Brand Ready">
+                        <span class="marker-dot"></span>
+                    </div>
+                    <div class="timeline-marker" style="left: 83%" data-label="Interview Ready">
+                        <span class="marker-dot"></span>
+                    </div>
+                    <div class="timeline-marker" style="left: 100%" data-label="HIRED 🎉">
+                        <span class="marker-dot"></span>
+                    </div>
+                </div>
+                <div class="timeline-weeks" id="timelineWeeks"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: SKILLS -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section" id="section-skills">
+            <div class="section-header-row">
+                <h2>Skills Radar</h2>
+                <span class="header-badge">28 Skills Tracked</span>
+            </div>
+
+            <!-- Skills Radar Chart -->
+            <div class="radar-container">
+                <canvas id="skillsRadar" width="500" height="500"></canvas>
+            </div>
+
+            <!-- Skill Tiers -->
+            <div class="tier-grid">
+                <div class="tier-card tier-critical">
+                    <h4 class="tier-title">🔴 Tier 1 — Foundation</h4>
+                    <div class="skill-list" id="tier1Skills"></div>
+                </div>
+                <div class="tier-card tier-high">
+                    <h4 class="tier-title">🟡 Tier 2 — Hire Me</h4>
+                    <div class="skill-list" id="tier2Skills"></div>
+                </div>
+                <div class="tier-card tier-medium">
+                    <h4 class="tier-title">🟠 Tier 3 — Expert Edge</h4>
+                    <div class="skill-list" id="tier3Skills"></div>
+                </div>
+                <div class="tier-card tier-low">
+                    <h4 class="tier-title">⚪ Tier 4 — Infrastructure</h4>
+                    <div class="skill-list" id="tier4Skills"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: PROJECTS -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section" id="section-projects">
+            <div class="section-header-row">
+                <h2>Portfolio Projects</h2>
+                <span class="header-badge">3 Projects</span>
+            </div>
+            <div class="project-cards">
+                <div class="project-card project-blue">
+                    <div class="project-badge">Project 1</div>
+                    <h3 class="project-name">IntelliRAG</h3>
+                    <p class="project-tagline">Production-Grade RAG System with Evaluation Pipeline</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">pgvector</span>
+                        <span class="tech-tag">RAGAS</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">Cohere</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="project-bar"><div class="project-fill" style="width: 40%"></div></div>
+                        <span>40% — Code scaffolded</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="pm"><span class="pm-label">Files</span><span class="pm-value">22</span></div>
+                        <div class="pm"><span class="pm-label">Interview Impact</span><span class="pm-value">🔴 Critical</span></div>
+                        <div class="pm"><span class="pm-label">Salary Premium</span><span class="pm-value">+25-40%</span></div>
+                    </div>
+                </div>
+                <div class="project-card project-purple">
+                    <div class="project-badge">Project 2</div>
+                    <h3 class="project-name">AgentForge</h3>
+                    <p class="project-tagline">Multi-Agent AI Workflow System</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">LangGraph</span>
+                        <span class="tech-tag">MCP</span>
+                        <span class="tech-tag">WebSocket</span>
+                        <span class="tech-tag">Langfuse</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="project-bar"><div class="project-fill" style="width: 25%"></div></div>
+                        <span>25% — Code scaffolded</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="pm"><span class="pm-label">Files</span><span class="pm-value">9</span></div>
+                        <div class="pm"><span class="pm-label">Interview Impact</span><span class="pm-value">🔴 Critical</span></div>
+                        <div class="pm"><span class="pm-label">Market Trend</span><span class="pm-value">📈 Surging</span></div>
+                    </div>
+                </div>
+                <div class="project-card project-orange">
+                    <div class="project-badge">Project 3</div>
+                    <h3 class="project-name">TuneLab</h3>
+                    <p class="project-tagline">LLM Fine-Tuning Pipeline with Evaluation</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">QLoRA</span>
+                        <span class="tech-tag">PEFT</span>
+                        <span class="tech-tag">W&B</span>
+                        <span class="tech-tag">GGUF</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="project-bar"><div class="project-fill" style="width: 20%"></div></div>
+                        <span>20% — Code scaffolded</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="pm"><span class="pm-label">Files</span><span class="pm-value">7</span></div>
+                        <div class="pm"><span class="pm-label">Interview Impact</span><span class="pm-value">🔴 Critical</span></div>
+                        <div class="pm"><span class="pm-label">Salary Premium</span><span class="pm-value">+25-40%</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: JOBS -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section" id="section-jobs">
+            <div class="section-header-row">
+                <h2>Job Tracker</h2>
+                <span class="header-badge">0 Active Applications</span>
+            </div>
+
+            <!-- Application Funnel -->
+            <div class="funnel-container">
+                <div class="funnel-stage" style="--width: 100%">
+                    <span class="funnel-count">0</span>
+                    <span class="funnel-label">Applied</span>
+                </div>
+                <div class="funnel-stage" style="--width: 80%">
+                    <span class="funnel-count">0</span>
+                    <span class="funnel-label">Screening</span>
+                </div>
+                <div class="funnel-stage" style="--width: 60%">
+                    <span class="funnel-count">0</span>
+                    <span class="funnel-label">Interview</span>
+                </div>
+                <div class="funnel-stage" style="--width: 40%">
+                    <span class="funnel-count">0</span>
+                    <span class="funnel-label">Final Round</span>
+                </div>
+                <div class="funnel-stage" style="--width: 25%">
+                    <span class="funnel-count">0</span>
+                    <span class="funnel-label">Offer 🎉</span>
+                </div>
+            </div>
+
+            <!-- Target Companies -->
+            <h3 class="section-heading">Target Companies</h3>
+            <div class="company-tiers">
+                <div class="company-tier">
+                    <h4 class="ct-title">🏆 Tier 1 — Frontier Labs</h4>
+                    <div class="company-grid" id="tier1Companies"></div>
+                </div>
+                <div class="company-tier">
+                    <h4 class="ct-title">🔷 Tier 2 — Big Tech</h4>
+                    <div class="company-grid" id="tier2Companies"></div>
+                </div>
+                <div class="company-tier">
+                    <h4 class="ct-title">🚀 Tier 3 — AI Startups</h4>
+                    <div class="company-grid" id="tier3Companies"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: LEARNING -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section" id="section-learning">
+            <div class="section-header-row">
+                <h2>Learning Plan</h2>
+                <span class="header-badge">Week 1 — Jul 7-13</span>
+            </div>
+
+            <div class="week-overview">
+                <div class="wo-stat">
+                    <span class="wo-value">20h</span>
+                    <span class="wo-label">Total Hours</span>
+                </div>
+                <div class="wo-stat">
+                    <span class="wo-value">7</span>
+                    <span class="wo-label">Days</span>
+                </div>
+                <div class="wo-stat">
+                    <span class="wo-value">0%</span>
+                    <span class="wo-label">Complete</span>
+                </div>
+            </div>
+
+            <div class="day-cards" id="dayCards"></div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: INTERVIEWS -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section" id="section-interviews">
+            <div class="section-header-row">
+                <h2>Interview Prep</h2>
+                <span class="header-badge">6 Areas</span>
+            </div>
+
+            <div class="interview-grid">
+                <div class="interview-card">
+                    <div class="ic-icon">🧩</div>
+                    <h4>Transformer Internals</h4>
+                    <p>Attention, RoPE, RMSNorm, SwiGLU, KV-cache</p>
+                    <div class="ic-bar"><div class="ic-fill" style="width: 0%"></div></div>
+                    <span class="ic-status">Not Started</span>
+                </div>
+                <div class="interview-card">
+                    <div class="ic-icon">🔍</div>
+                    <h4>RAG & Retrieval</h4>
+                    <p>Chunking, embeddings, hybrid search, evaluation</p>
+                    <div class="ic-bar"><div class="ic-fill" style="width: 0%"></div></div>
+                    <span class="ic-status">Not Started</span>
+                </div>
+                <div class="interview-card">
+                    <div class="ic-icon">⚙️</div>
+                    <h4>Fine-Tuning</h4>
+                    <p>LoRA, QLoRA, PEFT, catastrophic forgetting</p>
+                    <div class="ic-bar"><div class="ic-fill" style="width: 0%"></div></div>
+                    <span class="ic-status">Not Started</span>
+                </div>
+                <div class="interview-card">
+                    <div class="ic-icon">🤖</div>
+                    <h4>Agentic Systems</h4>
+                    <p>ReAct, tool use, multi-agent, state management</p>
+                    <div class="ic-bar"><div class="ic-fill" style="width: 0%"></div></div>
+                    <span class="ic-status">Not Started</span>
+                </div>
+                <div class="interview-card">
+                    <div class="ic-icon">🏗️</div>
+                    <h4>System Design</h4>
+                    <p>10 practice problems — RAG, agents, inference</p>
+                    <div class="ic-bar"><div class="ic-fill" style="width: 0%"></div></div>
+                    <span class="ic-status">0 / 10</span>
+                </div>
+                <div class="interview-card">
+                    <div class="ic-icon">📄</div>
+                    <h4>Research Papers</h4>
+                    <p>Attention, LoRA, RAG, DPO, ReAct, CoT, FlashAttn</p>
+                    <div class="ic-bar"><div class="ic-fill" style="width: 0%"></div></div>
+                    <span class="ic-status">0 / 7</span>
+                </div>
+            </div>
+
+            <!-- Decision Matrix -->
+            <h3 class="section-heading">Decision Matrix — Key Trade-offs</h3>
+            <div class="matrix-container">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Trade-off</th>
+                            <th>Option A</th>
+                            <th>Option B</th>
+                            <th>Key Insight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>RAG vs Fine-Tuning</strong></td>
+                            <td>RAG — dynamic data, lower hallucination</td>
+                            <td>Fine-tune — consistent style, domain behavior</td>
+                            <td>Best systems combine both</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Small vs Large Model</strong></td>
+                            <td>7B — fast, cheap, focused tasks</td>
+                            <td>70B+ — complex reasoning, higher quality</td>
+                            <td>Route by query difficulty</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agent vs Workflow</strong></td>
+                            <td>Agent — flexible, autonomous</td>
+                            <td>Workflow — predictable, debuggable</td>
+                            <td>Agents for exploration, workflows for production</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION: MARKET INTELLIGENCE -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="content-section" id="section-market">
+            <div class="section-header-row">
+                <h2>Market Intelligence</h2>
+                <span class="header-badge">July 2026</span>
+            </div>
+
+            <!-- Salary Ranges -->
+            <h3 class="section-heading">💰 Compensation Benchmarks (US Total Comp)</h3>
+            <div class="salary-bars" id="salaryBars"></div>
+
+            <!-- Hot Skills -->
+            <h3 class="section-heading">🔥 Most In-Demand Skills</h3>
+            <div class="hot-skills" id="hotSkills"></div>
+
+            <!-- Trends -->
+            <h3 class="section-heading">🚀 2026 Paradigm Shifts</h3>
+            <div class="trends-grid" id="trendsGrid"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
